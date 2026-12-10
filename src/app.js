@@ -37,6 +37,8 @@ export function createApp() {
 
   const app = express();
   app.disable('x-powered-by');
+  // Behind Vercel's proxy: use the real client IP (needed for rate limiting).
+  if (process.env.VERCEL) app.set('trust proxy', 1);
 
   app.use(requestId);
   // HTTP access log (one line per request) when LOG_LEVEL is info or debug.

@@ -16,6 +16,10 @@ const schema = z.object({
   LOG_LEVEL: z.string().default('info'),
 
   DATABASE_URL: z.string().optional(),
+  POSTGRES_URL: z.string().optional(), // set automatically by the Vercel + Supabase integration
+  ADMIN_NAME: z.string().optional(),
+  ADMIN_EMAIL: z.string().optional(),
+  ADMIN_PASSWORD: z.string().optional(),
   DATABASE_SSL: toBool.optional(),
 
   // Optional here so DB scripts (migrate/seed/check) run without it; the API refuses to start without it.
@@ -58,7 +62,8 @@ export const config = Object.freeze({
   port: env.PORT,
   logLevel: env.LOG_LEVEL,
 
-  databaseUrl: env.DATABASE_URL,
+  databaseUrl: env.DATABASE_URL ?? env.POSTGRES_URL,
+  admin: Object.freeze({ name: env.ADMIN_NAME, email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD }),
   databaseSsl: env.DATABASE_SSL,
 
   jwt: Object.freeze({

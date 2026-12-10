@@ -7,6 +7,10 @@ pg.types.setTypeParser(1700, (value) => Number.parseFloat(value)); // numeric (p
 
 const LOCAL_HOST = /@(localhost|127\.0\.0\.1|\[::1\])([:/]|$)/i;
 
+function stripSslMode(url) {
+  return url.replace(/([?&])sslmode=[^&]*(&|$)/i, (_m, sep, tail) => (tail ? sep : '')).replace(/[?&]$/, '');
+}
+
 /**
  * Create the production database adapter: a pg connection pool pointed at Supabase Postgres.
  * Every adapter exposes the same tiny interface used by the repositories:
@@ -23,7 +27,9 @@ export function createPgAdapter(connectionString = config.databaseUrl) {
 
   const useSsl = config.databaseSsl ?? !LOCAL_HOST.test(connectionString);
   const pool = new pg.Pool({
-    connectionString,
+    // An sslmode in the URL (Supabase/Vercel add ?sslmode=require) would override the ssl option below
+    // and make pg reject Supabase's certificate chain, so SSL is configured only through `ssl`.
+    connectionString: stripSslMode(connectionString),
     ssl: useSsl ? { rejectUnauthorized: false } : false,
     max: 10,
     idleTimeoutMillis: 30_000,

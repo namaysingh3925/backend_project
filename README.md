@@ -73,6 +73,22 @@ To use a different API address, set `VITE_API_URL` (see `frontend/.env.example`)
 
 ---
 
+## Deployment (Vercel)
+
+| | URL | Vercel project |
+|---|---|---|
+| Frontend | https://assignment-portal-web-delta.vercel.app | `assignment-portal-web` (root directory `frontend`) |
+| Backend | https://assignment-portal-api.vercel.app/api/v1 | `assignment-portal-api` (repo root, `api/index.js` + `vercel.json`) |
+
+Every push to `main` redeploys both. On a cold start the API applies pending migrations and creates the
+admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD` if that account does not exist yet (`src/db/bootstrap.js`).
+
+Backend environment variables: `DATABASE_URL` (or `POSTGRES_URL` from the Vercel + Supabase integration),
+`JWT_ACCESS_SECRET`, `CORS_ORIGINS`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optionally `SUPABASE_URL` +
+`SUPABASE_SERVICE_ROLE_KEY` for file uploads. Frontend: `VITE_API_URL`.
+
+---
+
 ## Connect to Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
