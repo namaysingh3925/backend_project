@@ -1,0 +1,52 @@
+{
+  "name": "assignment-submission-api",
+  "version": "1.0.0",
+  "description": "REST API for an Assignment Submission System (Express 5 + Supabase Postgres).",
+  "type": "module",
+  "main": "src/app.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "dev:local": "node scripts/dev-local.js",
+    "test": "node --env-file=.env.test --test --test-timeout=60000 --test-reporter=spec \"tests/**/*.test.js\"",
+    "test:watch": "node --env-file=.env.test --test --watch \"tests/**/*.test.js\"",
+    "test:postman": "node scripts/test-postman.js",
+    "postman:generate": "node scripts/generate-postman.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "db:seed:demo": "node scripts/seed.js --demo",
+    "db:check": "node scripts/db-check.js",
+    "storage:setup": "node scripts/storage-setup.js"
+  },
+  "keywords": [
+    "express",
+    "supabase",
+    "jwt",
+    "rbac",
+    "assignments"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "expect": "^30.5.2",
+    "newman": "^6.2.3",
+    "supertest": "^7.3.2"
+  }
+}

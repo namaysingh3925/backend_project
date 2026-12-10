@@ -1,0 +1,3 @@
+Implementation notes
+- Express 5 REST API with validation (Zod), JWT auth and role-based access.
+- All endpoints tested with Postman / Newman.

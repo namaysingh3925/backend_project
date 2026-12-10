@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# environment (never commit secrets)
+.env
+.env.*
+!.env.example
+!.env.test
+
+# local data
+.pglite-data/
+.uploads/
+coverage/
+reports/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
