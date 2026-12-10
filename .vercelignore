@@ -1,8 +1,0 @@
-# The backend deployment only needs the API code.
-frontend
-tests
-docs
-postman
-reports
-.pglite-data
-.uploads
