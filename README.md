@@ -100,7 +100,7 @@ Backend environment variables: `DATABASE_URL` (or `POSTGRES_URL` from the Vercel
 3. Run:
 
 ```bash
-npm run db:migrate      # create the tables (or paste db/migrations/001_init.sql into the SQL editor)
+npm run db:migrate      # create the tables (do not paste the SQL by hand: the API tracks applied migrations)
 npm run db:seed         # create the first admin (add --demo for sample data: npm run db:seed:demo)
 npm run storage:setup   # create the private "submissions" bucket
 npm run db:check        # verify connection, tables, RLS and storage
