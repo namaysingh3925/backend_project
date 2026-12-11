@@ -80,6 +80,12 @@ Route → middleware → controller → service (business rules) → repository 
   The results are in `docs/TEST_REPORT.md`.
 
 ## 8. Stages
-1. **Backend (this stage):** API, CRUD, bcrypt + JWT + RBAC, middleware, Postman tests ✔
-2. **React integration:** frontend using Axios, with loading states, error handling and auth (refresh-token flow)
-3. **Deployment:** GitHub repo, frontend and backend URLs (Vercel + Supabase)
+1. **Backend:** API, CRUD, bcrypt + JWT + RBAC, middleware, Postman tests ✔
+2. **React integration:** frontend using Axios, with loading states, error handling and auth (refresh-token flow) ✔
+3. **Deployment:** Vercel (frontend and backend) + Supabase Postgres ✔
+
+| Requirement | Link / details |
+|---|---|
+| GitHub repository | https://github.com/namaysingh3925/backend_project |
+| Frontend URL | https://assignment-portal-web-delta.vercel.app |
+| Backend URL | https://assignment-portal-api.vercel.app/api/v1 (health: `/api/v1/health`) |

@@ -27,10 +27,12 @@ export async function ensureUser({ name, email, password, role, roll_number }) {
 }
 
 /** A small, realistic dataset: one teacher, three students, a course, assignments and a submission. */
-export async function seedDemo({ log = console.log } = {}) {
-  const { user: teacher } = await ensureUser(DEMO_ACCOUNTS.teacher);
+export async function seedDemo({ log = console.log, password } = {}) {
+  // `password` replaces the public README demo passwords (used for a live/remote database).
+  const account = (a) => (password ? { ...a, password } : a);
+  const { user: teacher } = await ensureUser(account(DEMO_ACCOUNTS.teacher));
   const students = [];
-  for (const s of DEMO_ACCOUNTS.students) students.push((await ensureUser(s)).user);
+  for (const s of DEMO_ACCOUNTS.students) students.push((await ensureUser(account(s))).user);
 
   const { rows } = await db.query("SELECT id FROM courses WHERE upper(code) = 'CS301'");
   if (rows.length) {

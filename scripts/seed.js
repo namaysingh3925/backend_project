@@ -21,7 +21,15 @@ try {
 
   if (withDemo) {
     if (config.isProd) throw new Error('Refusing to load demo data with NODE_ENV=production');
-    await seedDemo();
+    // The README demo passwords are public: a remote database must use DEMO_PASSWORD instead.
+    const isLocalDb = /@(localhost|127\.0\.0\.1|\[::1\])([:/]|$)/i.test(config.databaseUrl ?? '');
+    const demoPassword = process.env.DEMO_PASSWORD || undefined;
+    if (!isLocalDb && !demoPassword) {
+      throw new Error('Set DEMO_PASSWORD in .env before loading demo data into a remote database (the README demo passwords are public).');
+    }
+    if (demoPassword) password.parse(demoPassword);
+    await seedDemo({ password: demoPassword });
+    if (demoPassword) console.log('Demo teacher and students use DEMO_PASSWORD from .env.');
   }
 } catch (err) {
   if (err.issues) {

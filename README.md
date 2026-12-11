@@ -83,6 +83,10 @@ To use a different API address, set `VITE_API_URL` (see `frontend/.env.example`)
 Every push to `main` redeploys both. On a cold start the API applies pending migrations and creates the
 admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD` if that account does not exist yet (`src/db/bootstrap.js`).
 
+The live database has the demo course **CS301** (teacher `teacher@demo.test`, students `arjun@`, `diya@`, `kabir@demo.test`).
+On the live site these accounts use `DEMO_PASSWORD` from your `.env`, **not** the README demo passwords, which are for
+`npm run dev:local` only. `npm run db:seed:demo` refuses to seed a remote database without `DEMO_PASSWORD`.
+
 Backend environment variables: `DATABASE_URL` (or `POSTGRES_URL` from the Vercel + Supabase integration),
 `JWT_ACCESS_SECRET`, `CORS_ORIGINS`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optionally `SUPABASE_URL` +
 `SUPABASE_SERVICE_ROLE_KEY` for file uploads. Frontend: `VITE_API_URL`.
@@ -131,7 +135,9 @@ as anonymous, admin, teacher and student to prove the role rules.
 3. Set **Settings → General → Working directory** to this project's `postman` folder, so the two upload requests find `fixtures/answer.pdf` and `fixtures/notes.txt`.
 4. Run the collection with the **Collection Runner**. It logs in, creates data, saves tokens and IDs automatically, and asserts every response.
 
-To run against Supabase instead, start `npm run dev` and put your own admin credentials in the environment.
+**Against the live API:** import `postman/production.postman_environment.json` too, select **Assignment API - Production (Vercel)**,
+and type the admin password (from your `.env`) into `adminPassword`. It is left empty in the file so it is never committed.
+Running the whole collection there creates real data (users and a course named after the run id) in the live database.
 
 ---
 

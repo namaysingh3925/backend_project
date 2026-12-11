@@ -13,6 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'postman');
 export const COLLECTION_FILE = path.join(OUT_DIR, 'Assignment-Submission-API.postman_collection.json');
 export const ENVIRONMENT_FILE = path.join(OUT_DIR, 'local.postman_environment.json');
+export const PRODUCTION_ENVIRONMENT_FILE = path.join(OUT_DIR, 'production.postman_environment.json');
 
 // ---- test-script helpers ------------------------------------------------------
 const status = (code) => `pm.test("Status code is ${code}", function () { pm.response.to.have.status(${code}); });`;
@@ -414,10 +415,23 @@ const environment = {
   _postman_variable_scope: 'environment',
 };
 
+// The live API on Vercel. The admin password is deliberately left empty: never commit it.
+const production = {
+  name: 'Assignment API - Production (Vercel)',
+  values: [
+    { key: 'baseUrl', value: 'https://assignment-portal-api.vercel.app/api/v1', type: 'default', enabled: true },
+    { key: 'adminEmail', value: 'admin@assignment-portal.app', type: 'default', enabled: true },
+    { key: 'adminPassword', value: '', type: 'secret', enabled: true },
+  ],
+  _postman_variable_scope: 'environment',
+};
+
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(COLLECTION_FILE, `${JSON.stringify(collection, null, 2)}\n`);
 fs.writeFileSync(ENVIRONMENT_FILE, `${JSON.stringify(environment, null, 2)}\n`);
+fs.writeFileSync(PRODUCTION_ENVIRONMENT_FILE, `${JSON.stringify(production, null, 2)}\n`);
 
 const count = items.reduce((n, f) => n + f.item.length, 0);
 console.log(`✔ Wrote ${path.relative(ROOT, COLLECTION_FILE)} (${items.length} folders, ${count} requests)`);
 console.log(`✔ Wrote ${path.relative(ROOT, ENVIRONMENT_FILE)}`);
+console.log(`✔ Wrote ${path.relative(ROOT, PRODUCTION_ENVIRONMENT_FILE)}`);
