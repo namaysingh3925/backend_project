@@ -1,4 +1,4 @@
-import { Navigate, NavLink, Outlet, Route, Routes } from 'react-router';
+import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router';
 import { useAuth } from './auth.jsx';
 import { Badge, Spinner } from './components.jsx';
 import AssignmentDetail from './pages/AssignmentDetail.jsx';
@@ -22,18 +22,54 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
-      <Route path="/register" element={user ? <Navigate to="/" replace /> : <Register />} />
-      <Route element={user ? <Layout /> : <Navigate to="/login" replace />}>
+      <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
+      <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
+      <Route element={<RequireUser><Layout /></RequireUser>}>
         <Route index element={<Dashboard />} />
         <Route path="courses" element={<Courses />} />
         <Route path="courses/:id" element={<CourseDetail />} />
         <Route path="assignments" element={<Assignments />} />
         <Route path="assignments/:id" element={<AssignmentDetail />} />
-        <Route path="users" element={user?.role === 'admin' ? <Users /> : <Navigate to="/" replace />} />
+        <Route path="users" element={<AdminOnly><Users /></AdminOnly>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+  );
+}
+
+/** Not logged in: go to the login page, remembering where the user wanted to go. */
+function RequireUser({ children }) {
+  const { user } = useAuth();
+  const location = useLocation();
+  if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
+  return children;
+}
+
+/** Login/register pages: once logged in, continue to the page that was originally requested. */
+function GuestOnly({ children }) {
+  const { user } = useAuth();
+  const location = useLocation();
+  if (!user) return children;
+  const from = location.state?.from;
+  return <Navigate to={from ? `${from.pathname}${from.search ?? ''}` : '/'} replace />;
+}
+
+/** Admin-only pages explain why access is refused instead of silently redirecting. */
+function AdminOnly({ children }) {
+  const { user, logout } = useAuth();
+  if (user.role === 'admin') return children;
+  return (
+    <div className="card">
+      <h1>Admins only</h1>
+      <p>
+        This page is for administrators. You are signed in as <strong>{user.name}</strong> ({user.email}),
+        who is a <Badge>{user.role}</Badge>.
+      </p>
+      <p className="muted">Log out and sign in with an admin account to manage users.</p>
+      <button type="button" className="btn btn-primary" onClick={logout}>
+        Log out
+      </button>
+    </div>
   );
 }
 
